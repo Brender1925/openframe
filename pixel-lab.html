@@ -1862,7 +1862,7 @@ body.of-evidence .save,body.of-evidence #toast,body.of-evidence .toast{display:n
         (i + 1) + ':' + esc(id) + '</button>';
     }).join("");
     var s = segById(currentId);
-    var links = [["script", "剧本"], ["pixel", "生图"], ["cut", "剪辑"]].map(function (p) {
+    var links = [["script", "剧本"], ["pixel", "生图"], ["cut", "剪辑"], ["license", "协议"]].map(function (p) {
       return '<a href="' + esc(urlFor(p[0], currentId, s ? s.start : 0)) +
         '" class="' + (p[0] === PAGE ? "on" : "") + '">' + p[1] + '</a>';
     }).join("");

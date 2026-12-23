@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenFrame · 软件信息与权属协议</title>
+<style>
+  :root{
+    --bg:#0B0D14; --panel:#101420; --panel2:#0C0F18; --deep:#0A0D15;
+    --line:#1E2637; --line2:#2A3348;
+    --ink:#E7EAF4; --dim:#8A93A8; --mute:#5B647C;
+    --accent:#35D0C0; --accent2:#7C5CFF; --amber:#FFB86B;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;min-width:1180px;overflow:hidden}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;padding:0}
+
+  .topbar{height:56px;display:flex;align-items:center;gap:20px;padding:0 18px;
+    background:#0E121C;border-bottom:1px solid var(--line);position:relative;z-index:8}
+  .brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+  .brand svg{width:24px;height:24px;display:block}
+  .brand em{font-style:normal;color:var(--mute);font-weight:400;font-size:11px;font-family:var(--mono)}
+  .tabs{display:flex;gap:4px;margin-left:8px}
+  .tabs a{font-size:11.5px;color:#8D96AB;padding:6px 12px;border-radius:7px;text-decoration:none;
+    border:1px solid transparent;transition:.18s}
+  .tabs a:hover{color:#fff;background:rgba(255,255,255,.04)}
+  .tabs a.on{color:#9FE8DE;background:rgba(53,208,192,.12);border-color:rgba(53,208,192,.3)}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+  .tag{font-family:var(--mono);font-size:10px;color:#9FE8DE;border:1px solid #1F4B46;
+    background:#123330;border-radius:999px;padding:5px 11px}
+  .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#7C5CFF,#35D0C0);
+    display:grid;place-items:center;font-size:10px;font-weight:700;color:#0B0D14}
+
+  .app{height:calc(100vh - 56px);display:grid;grid-template-columns:62px 360px minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr)}
+  .rail{background:var(--panel2);border-right:1px solid var(--line);padding:14px 0;
+    display:flex;flex-direction:column;align-items:center;gap:8px}
+  .rail button{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#5B647C;transition:.18s}
+  .rail button.on{background:#123330;color:var(--accent);position:relative}
+  .rail button.on::before{content:"";position:absolute;left:-11px;top:12px;width:3px;height:16px;
+    border-radius:2px;background:var(--accent)}
+  .rail svg{width:19px;height:19px}
+  .rail .sp{margin-top:auto}
+
+  .side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+  .s-head{padding:18px 18px 12px;border-bottom:1px solid var(--line)}
+  .s-head h1{margin:0 0 4px;font-size:14px;font-weight:600;letter-spacing:.2px}
+  .s-head p{margin:0;font-size:10px;color:var(--mute);font-family:var(--mono)}
+  .s-body{flex:1;overflow:auto;padding:6px 18px 14px}
+  .kv{margin-top:14px}
+  .kv .k{font-size:9.5px;color:var(--mute);font-family:var(--mono);letter-spacing:.08em;margin-bottom:5px}
+  .kv .v{font-size:12px;color:#DDE2F0;line-height:1.6;word-break:break-all}
+  .kv .v.mono{font-family:var(--mono);font-size:11px;color:#9FE8DE}
+  .kv .v.url{font-family:var(--mono);font-size:10.5px;color:#9FE8DE;background:var(--deep);
+    border:1px solid var(--line2);border-radius:7px;padding:8px 10px;line-height:1.6}
+  .mods{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .mods span{font-family:var(--mono);font-size:9.5px;color:#C9D1E4;background:var(--deep);
+    border:1px solid var(--line2);border-radius:6px;padding:4px 8px}
+  .s-foot{border-top:1px solid var(--line);padding:12px 18px;font-size:9.5px;color:var(--mute);font-family:var(--mono);line-height:1.7}
+  .s-foot b{color:#8FE3D2;font-weight:400}
+
+  .main{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--panel2)}
+  .m-head{height:48px;flex:0 0 auto;display:flex;align-items:center;gap:14px;padding:0 22px;
+    border-bottom:1px solid var(--line);background:#0F1420}
+  .m-head h2{margin:0;font-size:13px;font-weight:600}
+  .m-head .crumb{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--mute)}
+  .m-body{flex:1;min-height:0;overflow:auto;padding:18px 22px 12px;display:flex;flex-direction:column;gap:14px}
+
+  .card{background:var(--panel);border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+  .card .c-head{height:36px;display:flex;align-items:center;gap:9px;padding:0 14px;
+    border-bottom:1px solid var(--line);background:#121826}
+  .card .c-head .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .card .c-head b{font-size:11px;font-weight:600;color:#DDE2F0}
+  .card .c-head em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--mute)}
+  .card .c-body{padding:14px 16px}
+
+  .claim{border-color:#1F4B46;background:#10201F}
+  .claim .c-head{background:#123330;border-bottom-color:#1F4B46}
+  .claim .c-head .dot{background:#9FE8DE;box-shadow:0 0 8px var(--accent)}
+  .claim p{margin:0 0 9px;font-size:11.5px;line-height:1.85;color:#D7E6E4}
+  .claim p:last-child{margin-bottom:0}
+  .claim strong{color:#9FE8DE;font-weight:600}
+  .claim .note{font-size:10px;color:#8FA3B8;line-height:1.7;border-top:1px dashed #24443F;padding-top:9px}
+
+  .license{font-family:var(--mono);font-size:11px;line-height:1.85;color:#CFD8E8;white-space:pre-wrap}
+  .license .copyright{color:#9FE8DE}
+  .license .disclaimer{color:#E7C9A9}
+  .cn-note{font-size:10.5px;line-height:1.85;color:#9AA3B8}
+  .cn-note b{color:#DDE2F0;font-weight:500}
+
+  .status{height:34px;flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:0 22px;
+    border-top:1px solid var(--line);background:#0B0E17;font-family:var(--mono);font-size:9.5px;color:var(--mute)}
+  .status i{width:5px;height:5px;border-radius:50%;background:var(--accent);display:block}
+  .status span:last-child{margin-left:auto;color:#8FE3D2}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="1" y="1" width="30" height="30" rx="9" fill="#0C2422" stroke="#1F5A54"/>
+      <circle cx="16" cy="16" r="9" fill="none" stroke="#35D0C0" stroke-width="1.6"/>
+      <circle cx="16" cy="16" r="3.4" fill="#A78BFF"/>
+    </svg>
+    <span>OpenFrame</span><em>/ License</em>
+  </div>
+  <nav class="tabs">
+    <a href="script-lab.html">剧本</a>
+    <a href="cut-lab.html">剪辑</a>
+    <a href="pixel-lab.html">生图</a>
+    <a href="license-lab.html" class="on">软件与协议</a>
+  </nav>
+  <div class="top-right">
+    <span class="tag">0BSD · OPEN SOURCE</span>
+    <div class="avatar">B</div>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="rail">
+    <button aria-label="剧本" title="ScriptLab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>
+      </svg>
+    </button>
+    <button aria-label="剪辑" title="CutLab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 10v9M14 10v9"/>
+      </svg>
+    </button>
+    <button aria-label="生图" title="PixelLab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/>
+        <rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>
+      </svg>
+    </button>
+    <button class="on" aria-label="软件与协议" title="软件信息与权属协议">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M7 3h8l4 4v14a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z"/>
+        <path d="M15 3v5h4M9 13h6M9 17h6"/>
+      </svg>
+    </button>
+    <div class="sp"></div>
+  </aside>
+
+  <aside class="side">
+    <div class="s-head">
+      <h1>软件信息</h1>
+      <p>SOFTWARE IDENTITY · 0BSD</p>
+    </div>
+    <div class="s-body">
+      <div class="kv">
+        <div class="k">软件名称</div>
+        <div class="v">OpenFrame · 动画微短剧生产前端</div>
+      </div>
+      <div class="kv">
+        <div class="k">组成模块</div>
+        <div class="mods"><span>ScriptLab</span><span>PixelLab</span><span>CutLab</span></div>
+      </div>
+      <div class="kv">
+        <div class="k">开源地址 / 仓库</div>
+        <div class="v url">https://github.com/Brender1925/openframe</div>
+      </div>
+      <div class="kv">
+        <div class="k">开源许可协议</div>
+        <div class="v mono">0BSD (Zero-Clause BSD)</div>
+      </div>
+      <div class="kv">
+        <div class="k">版本 / 提交</div>
+        <div class="v mono">main · c4de389</div>
+      </div>
+      <div class="kv">
+        <div class="k">版权所有</div>
+        <div class="v mono">Copyright (C) 2026 Brend</div>
+      </div>
+      <div class="kv">
+        <div class="k">协议文件</div>
+        <div class="v mono">LICENSE.md</div>
+      </div>
+      <div class="kv">
+        <div class="k">制作方式</div>
+        <div class="v">纯 API 调用 AI 无人值守生成，本软件负责任务组织、过程数据记录与界面呈现</div>
+      </div>
+    </div>
+    <div class="s-foot">
+      软件信息与协议信息同屏展示<br>
+      <b>https://github.com/Brender1925/openframe</b>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="m-head">
+      <h2>权属协议与生成内容声明</h2>
+      <span class="crumb">OpenFrame / LICENSE.md · 0BSD</span>
+    </div>
+    <div class="m-body">
+      <section class="card claim">
+        <div class="c-head"><i class="dot"></i><b>生成内容权属声明</b><em>OWNERSHIP OF GENERATED CONTENT</em></div>
+        <div class="c-body">
+          <p>使用者通过 <strong>OpenFrame</strong>（含 ScriptLab、PixelLab、CutLab）及其所调用的 API 服务创作、生成或合成的全部文本、提示词、图像、音频、视频、分镜与成片内容，其著作权及相关权益<strong>全部归使用者（实际制作方 / 著作权人）所有</strong>。</p>
+          <p>本软件及其开源协议仅针对软件代码本身，<strong>不主张、不限制、不转让</strong>使用者对上述生成内容享有的任何权利；本软件亦不就生成内容向任何第三方主张权利。</p>
+          <p class="note">说明：0BSD 为本软件的开源许可，允许任何目的的使用、复制、修改与分发且无署名义务；生成内容的权属由本声明明确约定归使用者所有。开源地址：https://github.com/Brender1925/openframe</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="c-head"><i class="dot"></i><b>OpenFrame 开源许可协议全文</b><em>0BSD · LICENSE.md</em></div>
+        <div class="c-body"><div class="license"><span class="copyright">Copyright (C) 2026 Brend</span>
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+<span class="disclaimer">THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</span></div></div>
+      </section>
+
+      <section class="card">
+        <div class="c-head"><i class="dot"></i><b>条款要点（中文说明）</b><em>SUMMARY</em></div>
+        <div class="c-body"><div class="cn-note">
+          <b>授权范围：</b>允许为任何目的使用、复制、修改和/或分发本软件，无论是否收费，且不要求保留版权声明或许可文本。<br>
+          <b>责任范围：</b>软件按「现状」提供，作者不作任何明示或默示担保，亦不对因使用或无法使用本软件造成的任何损害承担责任。<br>
+          <b>源码核验：</b>协议原文与软件源码均公开于 <b>https://github.com/Brender1925/openframe</b>，可随时查阅与核验。
+        </div></div>
+      </section>
+    </div>
+    <div class="status">
+      <i></i><span>OpenFrame · 0BSD · 软件信息与协议信息同屏</span>
+      <span>https://github.com/Brender1925/openframe</span>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
